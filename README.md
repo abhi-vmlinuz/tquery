@@ -126,6 +126,26 @@ sudo kubectl get pod tq-demo -n nexus-challenges -o json | tq -g nginx -g runnin
 go install github.com/abhi-vmlinuz/tquery@latest
 ```
 
+The binary installs as `tquery` into `$(go env GOPATH)/bin` (`~/go/bin` by default). Add that directory to `PATH` if you get `tquery: command not found`. The Make targets below also create the shorter `tq` alias; `go install` produces only `tquery`, so add one if you want it:
+
+```bash
+alias tq=tquery   # ~/.bashrc, ~/.zshrc, or ~/.config/fish/config.fish
+```
+
+To pick up a new tag the moment it is published, bypass the module proxy's cached version list:
+
+```bash
+GOPROXY=direct go install github.com/abhi-vmlinuz/tquery@latest
+```
+
+If you see `version constraints conflict ... module declares its path as: github.com/tquery/tquery`, the proxy served a release from before the repository rename. Pin the current tag instead:
+
+```bash
+go install github.com/abhi-vmlinuz/tquery@v0.1.3
+```
+
+`v0.1.2` and earlier declared the old module path and cannot be installed by module path at all — `v0.1.3` is the first installable tag.
+
 ### Build and install via Make
 
 ```bash
