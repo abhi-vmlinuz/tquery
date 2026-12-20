@@ -1,0 +1,26 @@
+name = 'tquery'
+forge = 'github'
+owner = 'abhi-vmlinuz'
+repo = 'tquery'
+
+[build]
+adapter = 'go'
+command = ''
+asset = ''
+targets = ['linux/amd64', 'linux/arm64']
+env = []
+bins = ['tq=github.com/abhi-vmlinuz/tquery']
+
+[version]
+ldflags = ''
+
+[[version.files]]
+path = 'cmd/cli.go'
+pattern = 'const Version = "{{version}}"'
+
+[payload]
+files = ['man/', 'completions/']
+install = ''
+
+[sign]
+key = '/home/elish4h/.config/ship/minisign.key'
