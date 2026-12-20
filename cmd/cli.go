@@ -20,7 +20,7 @@ import (
 	"github.com/abhi-vmlinuz/tquery/pkg/tui"
 )
 
-const Version = "0.1.3"
+const Version = "0.1.4"
 
 type Config struct {
 	Format      string
