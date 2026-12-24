@@ -24,3 +24,10 @@ install = ''
 
 [sign]
 key = '/home/elish4h/.config/ship/minisign.key'
+
+[package]
+formats = ['tar.gz', 'deb', 'rpm', 'xbps']
+maintainer = 'abhishek vincent'
+description = ''
+license = ''
+homepage = ''
